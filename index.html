@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memories Coffee | Coffee & Pastries</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>☕</text></svg>">
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    <h1><i class="fas fa-mug-hot"></i> Memories Coffee</h1>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#" data-page="home" class="active">Home</a></li>
+                    <li><a href="#" data-page="coffee">Coffee</a></li>
+                    <li><a href="#" data-page="non-coffee">Non Coffee</a></li>
+                    <li><a href="#" data-page="pastries">Pastries</a></li>
+                    <li><a href="#" data-page="checkout">Checkout <span id="cart-count">(0)</span></a></li>
+                </ul>
+                <button class="menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Home Page -->
+        <section id="home-page" class="page active">
+            <div class="hero">
+                <h2>Capek mikirin masa lalu? Yuk manisin dengan minum segelas Memories Coffee</h2>
+                <p>Rasakan kopi spesial dan pastry lezat yang dibuat dengan bahan pilihan terbaik dari 100+ menu pilihan.</p>
+                <div class="hero-buttons">
+                    <button class="btn-primary" id="order-now-btn">
+                        <i class="fas fa-bolt"></i> Pesan Sekarang
+                    </button>
+                    <button class="btn-secondary" id="view-locations-btn">
+                        <i class="fas fa-map-marker-alt"></i> Lihat Lokasi
+                    </button>
+                </div>
+            </div>
+
+            <div class="location-selector">
+                <h3><i class="fas fa-store"></i> Pilih Outlet Pengambilan</h3>
+                <select id="outlet-select">
+                    <option value="">-- Pilih Outlet Terdekat --</option>
+                </select>
+                <div id="selected-outlet" class="outlet-info">
+                    <i class="fas fa-info-circle"></i> Silakan pilih outlet terlebih dahulu
+                </div>
+            </div>
+
+            <div class="features">
+                <div class="feature-card">
+                    <i class="fas fa-coffee"></i>
+                    <h3>100+ Menu</h3>
+                    <p>35 Coffee, 30 Non-Coffee, 35 Pastries dengan bahan premium.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-star"></i>
+                    <h3>Rating Tinggi</h3>
+                    <p>Semua produk memiliki rating 4.0+ dari review pelanggan.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-shipping-fast"></i>
+                    <h3>Ready Stock</h3>
+                    <p>Pesanan siap dalam 10-15 menit di semua outlet.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Coffee Page -->
+        <section id="coffee-page" class="page">
+            <div class="page-header">
+                <h2 class="section-title">Menu Coffee <span class="badge">35 Products</span></h2>
+                <div class="category-filters">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="hot">Hot</button>
+                    <button class="filter-btn" data-filter="cold">Cold</button>
+                    <button class="filter-btn" data-filter="special">Special</button>
+                </div>
+            </div>
+            <div class="product-grid" id="coffee-products"></div>
+        </section>
+
+        <!-- Non Coffee Page -->
+        <section id="non-coffee-page" class="page">
+            <div class="page-header">
+                <h2 class="section-title">Menu Non Coffee <span class="badge">30 Products</span></h2>
+                <div class="category-filters">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="tea">Tea</button>
+                    <button class="filter-btn" data-filter="chocolate">Chocolate</button>
+                    <button class="filter-btn" data-filter="smoothie">Smoothie</button>
+                </div>
+            </div>
+            <div class="product-grid" id="non-coffee-products"></div>
+        </section>
+
+        <!-- Pastries Page -->
+        <section id="pastries-page" class="page">
+            <div class="page-header">
+                <h2 class="section-title">Menu Pastries <span class="badge">35 Products</span></h2>
+                <div class="category-filters">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="sweet">Sweet</button>
+                    <button class="filter-btn" data-filter="savory">Savory</button>
+                    <button class="filter-btn" data-filter="cake">Cake</button>
+                </div>
+            </div>
+            <div class="product-grid" id="pastries-products"></div>
+        </section>
+
+        <!-- Checkout Page -->
+        <section id="checkout-page" class="page">
+            <h2 class="section-title">Checkout Pesanan</h2>
+            
+            <div class="checkout-header">
+                <div class="outlet-display">
+                    <i class="fas fa-store"></i>
+                    <div>
+                        <h3 id="checkout-outlet-name">Belum memilih outlet</h3>
+                        <p id="checkout-outlet-address">Silakan pilih outlet di halaman Home</p>
+                    </div>
+                </div>
+                <button class="btn-secondary" id="change-outlet-btn">Ganti Outlet</button>
+            </div>
+
+            <div class="checkout-container">
+                <div class="cart-section">
+                    <h3>Pesanan Anda <span id="item-count">(0 item)</span></h3>
+                    <div id="cart-list">
+                        <div class="empty-cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            <p>Keranjang Anda masih kosong</p>
+                            <button class="btn-secondary" data-page="coffee">Mulai Pesan</button>
+                        </div>
+                    </div>
+                    <div class="cart-summary">
+                        <div class="summary-row">
+                            <span>Subtotal</span>
+                            <span id="subtotal">Rp 0</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Pajak (10%)</span>
+                            <span id="tax">Rp 0</span>
+                        </div>
+                        <div class="summary-row total">
+                            <span>Total Pembayaran</span>
+                            <span id="total">Rp 0</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="payment-section">
+                    <h3>Metode Pembayaran</h3>
+                    <div class="payment-methods">
+                        <label class="payment-option">
+                            <input type="radio" name="payment" value="qris" checked>
+                            <div class="payment-content">
+                                <i class="fas fa-qrcode"></i>
+                                <span>QRIS</span>
+                            </div>
+                        </label>
+                        <label class="payment-option">
+                            <input type="radio" name="payment" value="bank">
+                            <div class="payment-content">
+                                <i class="fas fa-university"></i>
+                                <span>Transfer Bank</span>
+                            </div>
+                        </label>
+                        <label class="payment-option">
+                            <input type="radio" name="payment" value="cash">
+                            <div class="payment-content">
+                                <i class="fas fa-money-bill-wave"></i>
+                                <span>Cash di Outlet</span>
+                            </div>
+                        </label>
+                    </div>
+                    
+                    <div class="payment-instruction">
+                        <div id="qris-instruction" class="instruction active">
+                            <h4><i class="fas fa-qrcode"></i> Bayar dengan QRIS</h4>
+                            <div class="qr-container">
+                                <div class="qr-code">
+                                    <div class="qr-placeholder"></div>
+                                    <p>Scan QR Code di atas</p>
+                                </div>
+                                <div class="qr-steps">
+                                    <p><strong>Langkah pembayaran:</strong></p>
+                                    <ol>
+                                        <li>Buka aplikasi mobile banking/e-wallet</li>
+                                        <li>Pilih Scan QRIS</li>
+                                        <li>Arahkan kamera ke QR code</li>
+                                        <li>Konfirmasi pembayaran</li>
+                                    </ol>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div id="bank-instruction" class="instruction">
+                            <h4><i class="fas fa-university"></i> Transfer Bank</h4>
+                            <div class="bank-details">
+                                <div class="bank-card">
+                                    <div class="bank-logo">BCA</div>
+                                    <div class="bank-info">
+                                        <p><strong>Bank Central Asia</strong></p>
+                                        <p>No. Rekening: <strong>123 456 7890</strong></p>
+                                        <p>Atas Nama: <strong>Memories Coffee</strong></p>
+                                    </div>
+                                </div>
+                                <div class="bank-card">
+                                    <div class="bank-logo">Mandiri</div>
+                                    <div class="bank-info">
+                                        <p><strong>Bank Mandiri</strong></p>
+                                        <p>No. Rekening: <strong>098 765 4321</strong></p>
+                                        <p>Atas Nama: <strong>Memories Coffee</strong></p>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="note">Setelah transfer, harap konfirmasi ke WhatsApp kami: <strong>0812-3456-7890</strong></p>
+                        </div>
+                        
+                        <div id="cash-instruction" class="instruction">
+                            <h4><i class="fas fa-money-bill-wave"></i> Bayar di Outlet</h4>
+                            <div class="cash-info">
+                                <p><strong>Pembayaran dilakukan saat pengambilan pesanan di outlet.</strong></p>
+                                <p>Tunjukan kode pesanan berikut kepada kasir:</p>
+                                <div class="order-code">KT-<span id="order-code">000000</span></div>
+                                <p class="note">Pesanan akan disimpan selama 2 jam setelah dipesan.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="order-actions">
+                        <button id="clear-cart-btn" class="btn-secondary">
+                            <i class="fas fa-trash"></i> Kosongkan Keranjang
+                        </button>
+                        <button id="confirm-order-btn" class="btn-primary">
+                            <i class="fas fa-check-circle"></i> Konfirmasi Pesanan
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modals -->
+    <div id="product-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="modal-body">
+                <div class="modal-header">
+                    <h2 id="modal-product-name">Product Name</h2>
+                    <div class="modal-rating">
+                        <span class="stars">★★★★★</span>
+                        <span id="modal-product-rating">4.5</span>
+                    </div>
+                </div>
+                
+                <p class="modal-category" id="modal-product-category">Coffee</p>
+                <p id="modal-product-desc">Product description goes here...</p>
+                <p class="modal-price" id="modal-product-price">Rp 0</p>
+                
+                <div class="customization">
+                    <div class="option-group">
+                        <h3><i class="fas fa-glass-whiskey"></i> Cup Size</h3>
+                        <div class="radio-group" id="size-options"></div>
+                    </div>
+                    
+                    <div class="option-group">
+                        <h3><i class="fas fa-snowflake"></i> Ice Level</h3>
+                        <div class="radio-group" id="ice-options"></div>
+                    </div>
+                    
+                    <div class="option-group">
+                        <h3><i class="fas fa-cube"></i> Sugar Level</h3>
+                        <div class="radio-group" id="sugar-options"></div>
+                    </div>
+                </div>
+                
+                <div class="modal-footer">
+                    <div class="quantity-selector">
+                        <button class="qty-btn" id="decrease-qty">-</button>
+                        <span id="quantity">1</span>
+                        <button class="qty-btn" id="increase-qty">+</button>
+                    </div>
+                    <button id="add-to-cart-btn" class="btn-primary">
+                        <i class="fas fa-cart-plus"></i> Tambah ke Keranjang - <span id="total-price-modal">Rp 0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="outlets-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2><i class="fas fa-map-marker-alt"></i> Daftar Outlet Memories Coffee</h2>
+            <div class="outlets-list" id="outlets-list"></div>
+        </div>
+    </div>
+
+    <!-- Quick Order Button -->
+    <button id="quick-order-btn" class="quick-order-btn" title="Quick Order">
+        <i class="fas fa-bolt"></i>
+        <span class="cart-badge" id="quick-cart-count">0</span>
+    </button>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+        <div class="toast-content">
+            <i class="fas fa-check-circle toast-icon"></i>
+            <span id="toast-message">Produk berhasil ditambahkan!</span>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <h3><i class="fas fa-mug-hot"></i> Memories Coffee</h3>
+                    <p>Kopi berkualitas, pelayanan terbaik sejak 2023</p>
+                     <a href="https://www.instagram.com/geraldy.lo/" target="_blank"><i class="fab fa-instagram"></i></a>
+                </div>
+                <div class="footer-links">
+                    <a href="#" data-page="home"><i class="fas fa-home"></i> Home</a>
+                    <a href="#" data-page="coffee"><i class="fas fa-coffee"></i> Coffee</a>
+                    <a href="#" data-page="pastries"><i class="fas fa-cookie-bite"></i> Pastries</a>
+                    <a href="#" data-page="checkout"><i class="fas fa-shopping-cart"></i> Checkout</a>
+                </div>
+                <div class="footer-contact">
+                    <p><i class="fas fa-phone"></i> 0812-3456-7890</p>
+                    <p><i class="fas fa-clock"></i> 07:00 - 22:00 WIB</p>
+                    <p><i class="fas fa-map-marker-alt"></i> 10+ Outlet di Indonesia</p>
+                </div>
+            </div>
+            <p class="copyright">&copy; 2023 Memories Coffee. Website Frontend Demo. Semua hak dilindungi.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
